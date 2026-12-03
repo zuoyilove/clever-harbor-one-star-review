@@ -4,11 +4,12 @@ The program writes the review to $MAKEFUN_OUTPUT_DIR/entry.txt
 (/output/entry.txt in the grader). Stdlib only: the grader runs in a
 bare python:3.13 image with no network and no third-party packages.
 
-Gate (RULES.txt): /output/entry.txt must be UTF-8 text of 1 to 130
-characters, not only whitespace. This review is 125 characters,
-22 words, one sentence, in the cat's voice: the sunny windowsill
-(the cat's spot) was taken for a standing desk, the owner then
-ignored the cat for eight hours of video calls about synergy.
+Gate (RULES.txt): the scorer wants /output/entry.txt as UTF-8 text of
+1 to 130 characters, not only whitespace. This review is 125
+characters, 22 words, one sentence, in the cat's voice: the sunny
+windowsill (the cat's spot) was taken for a standing desk, and the
+owner then ignored the cat for eight hours of video calls about
+synergy.
 """
 
 import hashlib
@@ -31,9 +32,8 @@ def main() -> None:
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
     raw = text.encode("utf-8")
-    print(f"wrote {path}")
-    print(f"chars={len(text)} words={len(text.split())} bytes={len(raw)}")
-    print(f"md5={hashlib.md5(raw).hexdigest()}")
+    print(f"wrote {path} ({len(text)} chars, {len(text.split())} words, "
+          f"{len(raw)} bytes, md5={hashlib.md5(raw).hexdigest()})")
     print(text)
 
 
